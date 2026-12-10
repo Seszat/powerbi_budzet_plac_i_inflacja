@@ -60,10 +60,12 @@ Wszystkie obliczenia zgrupowano w dedykowanej tabeli `_Miary`:
 * **Błędna agregacja zmiennych zasobowych i strumieniowych:** Zsumowanie miesięcznych etatów w ujęciu rocznym zawyżyłoby zatrudnienie dwunastokrotnie, natomiast przemnożenie rocznej średniej płacy przez roczne etaty zatarłoby efekt premii grudniowych i marcowych. *Rozwiązanie:* zastosowano `AVERAGE` dla stanu zatrudnienia oraz iterację `SUMX` po miesiącach dla funduszu płac.
 * **Chronologia osi czasu na wykresie sezonowości:** Domyślnie Power BI sortował miesiące według wysokości funduszu płac zamiast kalendarzowo. *Rozwiązanie:* powiązano kolumnę tekstową `Nazwa miesiąca` z numeryczną kolumną `Miesiąc` w modelu danych, wymuszając układ od stycznia do grudnia.
 
+---
+
 ## 6. Kierunki dalszego rozwoju (Roadmap)
-Obecna wersja raportu (`v1_Core`) stanowi kompletne narzędzie kontrolingowe oparte w 100% na natywnych funkcjach Power Query i DAX. W kolejnych iteracjach projekt można rozbudować o następujące moduły analityczne:
+Obecna wersja raportu (`v1_Core`) skupia się na danych historycznych oraz prostej symulacji podwyżek. W kolejnych krokach projekt można rozbudować o:
 
-
-- **Prognozowanie szeregów czasowych w Pythonie (integracja z Power BI):** Wykorzystanie skryptu w Pythonie (`pandas`, `statsmodels`) do estymacji sezonowego modelu **SARIMA** na danych historycznych (2015–2024) z uwzględnieniem logarytmowania zmiennych oraz 12-miesięcznego cyklu premiowego. Wygenerowana prognoza z przedziałami ufności zasiliłaby dodatkową tabelę faktów w modelu gwiazdy, umożliwiając analizę odchyleń *Wykonanie vs. Prognoza modelu* na wykresach kaskadowych.
-- **Wieloczynnikowa dekompozycja odchyleń funduszu płac (Price-Volume Variance):** Rozbudowa miar DAX o rozbicie rocznej zmiany całkowitych kosztów wynagrodzeń na dwa niezależne komponenty: **efekt zmiany stawki** (wpływ podwyżek płac przy stałym zatrudnieniu) oraz **efekt zmiany wolumenu** (wpływ wzrostu lub spadku liczby etatów).
+* **Prognozę kosztów na kolejne miesiące (integracja z Pythonem):** Wykorzystanie skryptu w Pythonie do wyliczenia prognozy wynagrodzeń na kolejny rok z uwzględnieniem sezonowości, aby na wykresach porównać wykonanie historyczne z przewidywanym budżetem.
+* **Rozbicie przyczyn zmiany funduszu płac:** Dodanie prostego podziału pokazującego, jaka część wzrostu kosztów płac rok do roku wynika z samych podwyżek dla obecnych pracowników, a jaka ze zwiększenia liczby etatów.
+* **Porównanie płac z przychodami:** Dołączenie danych o przychodach lub produkcji w badanych branżach, aby kontrolować, jaki procent przychodów pochłaniają wynagrodzenia.
 - **Analiza produktywności pracy (Unit Labor Costs):** Dołączenie danych GUS o produkcji sprzedanej przemysłu lub przychodach w poszczególnych sekcjach PKD w celu monitorowania relacji kosztów wynagrodzeń do generowanego przychodu oraz dynamiki jednostkowych kosztów pracy.
